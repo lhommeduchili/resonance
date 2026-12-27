@@ -116,3 +116,21 @@ readers and keyboard navigation.
 - Live broadcaster sessions now require a curatorial channel binding prior to ignition, and channel metadata is propagated through peer topology for listener discovery/a11y surfaces.
 - Runtime attribution handoff now exists as a client bridge plus server-oriented event processor (`src/lib/poc/client.ts`, `src/lib/poc/serverEvents.ts`) designed to keep Layer A decoupled from direct DB access.
 - A deployment-ready ingestion worker is available at `scripts/poc-event-server.ts` (`pnpm poc:events`), receiving `/events` payloads from `NEXT_PUBLIC_POC_EVENT_ENDPOINT` and forwarding them into PoC handlers.
+
+## Public discoverability
+
+The public listening field includes a concise localized, visible semantic introduction in the
+initial HTML. The canonical localized URLs are `/global/en` and `/cl/es-CL`; the two other
+regional-language combinations continue to work and point to the canonical language
+equivalent. Each home has reciprocal language alternates, title/description, Open Graph
+and WebApplication structured data limited to the public listening experience.
+The broadcast terminal is an operational interface, not an indexable public content page:
+it emits `noindex, nofollow` and is omitted from the sitemap and optional `llms.txt`.
+This is discovery guidance, not access control. robots.txt retains the previous unrestricted
+crawl policy (search discovery and model training controls are independent decisions).
+No private/session/network state is included in discovery metadata. `llms.txt` is an optional
+human-readable project map, not a search requirement or ranking guarantee.
+
+Web production builds use root-relative Next.js assets, which are required when entering
+a localized URL directly. The desktop packaging pipeline uses the explicit
+`pnpm run build:desktop` export target to preserve its preexisting relative asset prefix.

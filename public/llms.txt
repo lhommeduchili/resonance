@@ -1,0 +1,10 @@
+# resonance
+
+> A peer-to-peer radio field for discovering live broadcasts through spatial audio and generative simulation.
+
+resonance is an open-source project for collective cultural broadcasting. The public web experience is a listening field. Audio transport uses WebRTC; the visual simulation uses Canvas, and spatial audio uses Web Audio. The broader cryptoeconomic design is a project vision, not a claim that every planned protocol capability is deployed.
+
+## Public pages
+- [Listening field (English)](https://resonance.lhommeduchili.xyz/global/en)
+- [Campo de escucha (Español, Chile)](https://resonance.lhommeduchili.xyz/cl/es-CL)
+- [Public source repository and documentation](https://github.com/lhommeduchili/resonance)

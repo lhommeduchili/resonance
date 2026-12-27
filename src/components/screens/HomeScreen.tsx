@@ -8,6 +8,8 @@ import type { SpatialData } from "@/lib/simulation/contracts";
 import { eventBus } from "@/lib/eventBus";
 import { logger } from "@/lib/logger";
 import type { AppMessages } from "@/lib/i18n/dictionaries";
+import type { Locale } from "@/lib/i18n/config";
+import { PUBLIC_COPY } from "@/lib/seo/public";
 import { SubsystemErrorBoundary } from "@/components/error/SubsystemErrorBoundary";
 import { SimulationFallback } from "@/components/error/SimulationFallback";
 import { TransportFallback } from "@/components/error/TransportFallback";
@@ -22,7 +24,9 @@ const SimulationCanvas = dynamic(
   { ssr: false },
 );
 
-export function HomeScreen({ messages }: { messages: AppMessages }) {
+type HomeScreenProps = { messages: AppMessages; locale: Locale };
+
+export function HomeScreen({ messages, locale }: HomeScreenProps) {
   const [transportEpoch, setTransportEpoch] = useState(0);
 
   return (
@@ -40,12 +44,12 @@ export function HomeScreen({ messages }: { messages: AppMessages }) {
         />
       )}
     >
-      <HomeScreenRuntime key={transportEpoch} messages={messages} />
+      <HomeScreenRuntime key={transportEpoch} messages={messages} locale={locale} />
     </SubsystemErrorBoundary>
   );
 }
 
-function HomeScreenRuntime({ messages }: { messages: AppMessages }) {
+function HomeScreenRuntime({ messages, locale }: HomeScreenProps) {
   const [simulationEpoch, setSimulationEpoch] = useState(0);
   const [overlayRuntime, setOverlayRuntime] = useState({
     distanceToNode: Infinity,
@@ -123,6 +127,7 @@ function HomeScreenRuntime({ messages }: { messages: AppMessages }) {
 
   return (
     <main
+      lang={locale}
       className="relative flex min-h-screen w-full flex-col overflow-hidden bg-[#000000] cursor-crosshair"
       onClick={() => {
         if (!isAudioReady) return;
@@ -144,6 +149,13 @@ function HomeScreenRuntime({ messages }: { messages: AppMessages }) {
             "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E\")",
         }}
       />
+
+      {/* Persistent, readable context for visitors before starting the field.
+          The field itself remains the primary interaction. */}
+      <header className="pointer-events-none absolute left-6 right-6 top-12 z-20 max-w-sm font-mono text-[#d1d1d1]">
+        <h1 className="mb-1 text-sm font-normal tracking-widest">resonance</h1>
+        <p className="text-xs leading-relaxed">{PUBLIC_COPY[locale].description}</p>
+      </header>
 
       {!isAudioReady && (
         <div

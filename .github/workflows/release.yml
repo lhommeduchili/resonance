@@ -44,7 +44,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: build next.js static export
-        run: pnpm run build
+        run: pnpm run build:desktop
 
       - name: build macOS (${{ matrix.arch }})
         run: pnpm exec electron-builder --mac --${{ matrix.arch }} --publish never
@@ -78,7 +78,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: build next.js static export
-        run: pnpm run build
+        run: pnpm run build:desktop
 
       - name: build Linux
         run: pnpm exec electron-builder --linux --publish never
@@ -109,7 +109,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: build next.js static export
-        run: pnpm run build
+        run: pnpm run build:desktop
 
       - name: build Windows
         run: pnpm exec electron-builder --win --publish never

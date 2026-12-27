@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
+import { SITE_URL, PUBLIC_COPY } from "@/lib/seo/public";
 import "./globals.css";
 
 const geistMono = Geist_Mono({
@@ -8,8 +9,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "resonance",
-  description: "A P2P generative radio network and cultural simulation field.",
+  metadataBase: new URL(SITE_URL),
+  title: PUBLIC_COPY.en.title,
+  description: PUBLIC_COPY.en.description,
 };
 
 export default function RootLayout({

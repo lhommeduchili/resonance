@@ -45,7 +45,7 @@ jobs:
         run: pnpm exec tsc --noEmit
 
       - name: Architecture Guard Tests
-        run: pnpm exec vitest run src/lib/simulation/__tests__/engine.test.ts src/lib/a11y/__tests__/snapshots.test.ts src/lib/a11y/__tests__/positioning.test.ts src/lib/__tests__/eventBus.test.ts src/lib/runtime/__tests__/channel.test.ts src/lib/p2p/transport/__tests__/listenerTransport.test.ts src/lib/p2p/transport/__tests__/broadcasterTransport.test.ts src/lib/poc/__tests__/serverEvents.test.ts src/lib/poc/__tests__/guards.test.ts
+        run: pnpm exec vitest run src/lib/simulation/__tests__/engine.test.ts src/lib/a11y/__tests__/snapshots.test.ts src/lib/a11y/__tests__/positioning.test.ts src/lib/__tests__/eventBus.test.ts src/lib/runtime/__tests__/channel.test.ts src/lib/p2p/transport/__tests__/listenerTransport.test.ts src/lib/p2p/transport/__tests__/broadcasterTransport.test.ts src/lib/poc/__tests__/serverEvents.test.ts src/lib/poc/__tests__/guards.test.ts src/lib/seo/public.test.ts
 
   e2e:
     name: WebRTC E2E Tests

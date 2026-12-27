@@ -90,3 +90,12 @@ analysis.
 - listeners discover new broadcasts
 - curators create persistent channels
 - sessions organically cluster
+
+## Public discovery maintenance
+
+- [x] Use visible localized home copy, canonical/hreflang and public structured data.
+- [x] Provide canonical-only sitemap and robots.txt; keep broadcast terminals noindex and
+  out of public discovery lists. Maintain llms.txt as an optional public-project summary.
+- [ ] After a separately authorized deployment, check anonymous HTTP status, canonical
+  tags, robots and sitemap, and request indexing through the owner's search-console tools
+  if desired. Search inclusion cannot be guaranteed.
